@@ -1,0 +1,8 @@
+services:
+  app:
+    build: .
+    ports:
+      - "18521:8000"
+    environment:
+      - WINCHROPE_LEDGER_DB=/tmp/winchrope_ledger.sqlite3
+    restart: unless-stopped

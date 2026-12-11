@@ -1,0 +1,14 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winchrope-rec"
+version = "0.1.0"
+description = "远洋科考抓斗采样绞车缆绳配型排序微批梯度累积与重排等价引擎"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

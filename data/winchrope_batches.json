@@ -1,0 +1,111 @@
+{
+  "dispatch_id": "cruise-rec-2026-012",
+  "epoch_version": 1,
+  "horizon_ts": 1736294400,
+  "offers": [
+    {
+      "rope_sku": "WR-ARAMID-24A",
+      "voyage_id": "VOY-PAC-01",
+      "duty_class": "SYNTH-ARMOR-HD",
+      "recorded_ts": 1736270100,
+      "breaking_load_kn": 285.0,
+      "weight_buoyancy_ratio": 1.18,
+      "bend_fatigue_cycles": 21400.0,
+      "torque_balance_idx": 0.93,
+      "wave_height_m": 2.4,
+      "match_label": 0.92,
+      "slot_active": true
+    },
+    {
+      "rope_sku": "WR-STEEL-22B",
+      "voyage_id": "VOY-PAC-01",
+      "duty_class": "STD-GALV",
+      "recorded_ts": 1736270600,
+      "breaking_load_kn": 235.0,
+      "weight_buoyancy_ratio": 1.56,
+      "bend_fatigue_cycles": 15200.0,
+      "torque_balance_idx": 0.82,
+      "wave_height_m": 2.6,
+      "match_label": 0.64,
+      "slot_active": true
+    },
+    {
+      "rope_sku": "WR-HMPE-28C",
+      "voyage_id": "VOY-IND-02",
+      "duty_class": "DEEP-GRAB-ULTRA",
+      "recorded_ts": 1736271200,
+      "breaking_load_kn": 352.0,
+      "weight_buoyancy_ratio": 1.06,
+      "bend_fatigue_cycles": 24800.0,
+      "torque_balance_idx": 0.96,
+      "wave_height_m": 3.1,
+      "match_label": 0.96,
+      "slot_active": true
+    },
+    {
+      "rope_sku": "WR-HYBRID-24D",
+      "voyage_id": "VOY-IND-02",
+      "duty_class": "SYNTH-ARMOR-HD",
+      "recorded_ts": 1736271900,
+      "breaking_load_kn": 272.0,
+      "weight_buoyancy_ratio": 1.29,
+      "bend_fatigue_cycles": 19300.0,
+      "torque_balance_idx": 0.90,
+      "wave_height_m": 2.9,
+      "match_label": 0.84,
+      "slot_active": true
+    },
+    {
+      "rope_sku": "WR-COAX-20E",
+      "voyage_id": "VOY-ARC-03",
+      "duty_class": "STD-GALV",
+      "recorded_ts": 1736272500,
+      "breaking_load_kn": 218.0,
+      "weight_buoyancy_ratio": 1.48,
+      "bend_fatigue_cycles": 16100.0,
+      "torque_balance_idx": 0.85,
+      "wave_height_m": 3.3,
+      "match_label": 0.71,
+      "slot_active": true
+    },
+    {
+      "rope_sku": "WR-DYNEEMA-26F",
+      "voyage_id": "VOY-ARC-03",
+      "duty_class": "DEEP-GRAB-ULTRA",
+      "recorded_ts": 1736273100,
+      "breaking_load_kn": 328.0,
+      "weight_buoyancy_ratio": 1.12,
+      "bend_fatigue_cycles": 22900.0,
+      "torque_balance_idx": 0.94,
+      "wave_height_m": 3.0,
+      "match_label": 0.91,
+      "slot_active": true
+    },
+    {
+      "rope_sku": "WR-EMPTY-SLOT",
+      "voyage_id": "VOY-PAD",
+      "duty_class": "EMPTY",
+      "recorded_ts": 1736273200,
+      "breaking_load_kn": -8888.0,
+      "weight_buoyancy_ratio": -99.0,
+      "bend_fatigue_cycles": -8888.0,
+      "torque_balance_idx": -9.0,
+      "wave_height_m": 99.0,
+      "match_label": 0.0,
+      "slot_active": false
+    },
+    {
+      "rope_sku": "WR-ARMOR-25G",
+      "voyage_id": "VOY-PAC-01",
+      "duty_class": "SYNTH-ARMOR-HD",
+      "recorded_ts": 1736273800,
+      "breaking_load_kn": 294.0,
+      "weight_buoyancy_ratio": 1.24,
+      "bend_fatigue_cycles": 20600.0,
+      "torque_balance_idx": 0.91,
+      "wave_height_m": 2.5,
+      "match_label": 0.88,
+      "slot_active": true
+    }
+  ]
+}

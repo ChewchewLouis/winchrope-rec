@@ -1,0 +1,18 @@
+{
+  "epoch_version": 1,
+  "fleet_profile": "rv-oceanic-grab-2026",
+  "horizon_ts": 1736294400,
+  "window_depth_sec": 259200,
+  "scaler_anchors": {
+    "breaking_load_kn": {"shift": 260.0, "width": 45.0},
+    "weight_buoyancy_ratio": {"shift": 1.35, "width": 0.25},
+    "bend_fatigue_cycles": {"shift": 18000.0, "width": 3500.0},
+    "torque_balance_idx": {"shift": 0.88, "width": 0.07}
+  },
+  "base_lr": 0.055,
+  "lr_decay": 0.08,
+  "clip_radius": 2.2,
+  "surge_wave_limit_m": 4.8,
+  "min_breaking_load_kn": 185.0,
+  "heavy_duty_classes": ["DEEP-GRAB-ULTRA", "SYNTH-ARMOR-HD"]
+}
