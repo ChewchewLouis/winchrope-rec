@@ -35,3 +35,13 @@ vessel_ledger (M6)
 1. **多绞车多缆径分组模型扩展**：`scoring_epochs` 与 `voyage_checkpoints` 按 `epoch_version` 隔离，二期可引入 `winch_group` 维度字段，并行托管铠装同轴缆与合成纤维缆两套独立配型排序序列。
 2. **在线海况动态权重插件**：`surge_arbiter` 通过 `voyage_scale_map` 与 `sku_scale_map` 向 `drum_combine` 注入降权映射，二期可接入涌浪周期与船体横摇角多因子风险评估器而无需修改归约与累积核心。
 3. **离线回放与 A/B 指标对账扩展**：`match_verify` 已封装无副作用五态试算与线性吞吐评测，二期可扩展离线 NDCG 排序质量回归模块直接消费 `FusedDrumRanking` 产物。
+
+## 5. 多船并发报价编排（fleet_quote，二期已落地）
+
+针对“多船并发提报缆绳报价时部分船出不了榜、分段中断续跑后榜单与整批不一致”的问题，在不改动 M1–M7 评分核契约的前提下新增编排子包 `fleet_quote` 与引擎只读入口 `WinchRopeEngine.preview_ranking`：
+
+- **并发安全分层**：SQLite 单连接 + 可重入 `sql_lock` 串行账本访问；引擎 `_score_lock` 保护 `RopeAccumService` 内存挂起缓冲与乐观锁提交临界区；船预览走无状态 M1–M5 服务与轮次冻结锚点，可线程并发。
+- **账榜分离与等价收敛**：分段/船账持久化于 `quote_segments/quote_ship_accounts`；船预览榜可早发（PROVISIONAL，带翻榜风险），轮次齐套/封存后唯一一次调用现有 `score_dispatch` 形成 FLEET FINAL 与步进权重，船终榜为舰队终榜的确定性投影，并用全新引擎串行整批对账至零漂移。
+- **可恢复性**：所有状态在同一 SQLite WAL 文件；重启 `resume_round` 重建账榜，幂等分段与检查点令牌覆盖“提交后、落榜前崩溃”窗口。
+- **发布时机**：`publication.classify_publication` 以 manifest 齐套、封存、静默窗、超时与签名漂移风险决定终榜/预览/等待，每条决策附带中文缘由。
+- **性能预算**：并发臂总计算量 O(N)（船榜合计一遍、整批结算一遍即串行基线本身），无按段二次全量评分、无每船引擎；`FleetConcurrencyBench` 以 2× 时间/内存闸门固化验收，详见 [FLEET_QUOTES.md](FLEET_QUOTES.md)。

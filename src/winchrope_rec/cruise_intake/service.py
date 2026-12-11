@@ -32,6 +32,8 @@ class CruiseIntakeService:
         spec = self._ledger.read_epoch_spec(epoch_version)
         horizon = spec.horizon_ts if horizon_override is None else int(horizon_override)
         floor_ts = horizon - spec.window_depth_sec
+        # 撤回航次集合一次性加载（避免逐报价加锁查询 SQLite；语义与逐条 is_voyage_retracted 一致）。
+        retracted_voyages = self._retracted_voyage_ids(spec.epoch_version)
 
         kept: list[RopeOffer] = []
         incoming = 0
@@ -56,7 +58,7 @@ class CruiseIntakeService:
             if offer.recorded_ts < floor_ts:
                 expired_cnt += 1
                 continue
-            if self._ledger.is_voyage_retracted(offer.voyage_id, spec.epoch_version):
+            if offer.voyage_id in retracted_voyages:
                 retracted_cnt += 1
                 continue
             kept.append(offer)
@@ -143,6 +145,16 @@ class CruiseIntakeService:
     @staticmethod
     def _is_empty_slot(offer: RopeOffer) -> bool:
         return offer.duty_class.upper() == "EMPTY" or offer.rope_sku.startswith("WR-EMPTY")
+
+    def _retracted_voyage_ids(self, epoch_version: int) -> set[str]:
+        """一次性取本版本已撤回航次集合；优先账本批量接口，兼容只提供逐条查询的账本实现。"""
+        bulk = getattr(self._ledger, "list_retracted_voyage_ids", None)
+        if callable(bulk):
+            return {str(v) for v in bulk(epoch_version)}
+        list_holds = getattr(self._ledger, "list_surge_holds", None)
+        if callable(list_holds):
+            return {str(h.voyage_id) for h in list_holds(epoch_version) if getattr(h, "retracted", False)}
+        return set()
 
     @staticmethod
     def _values_finite(offer: RopeOffer) -> bool:
